@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير الحفظ اليومي - طلاب القرآن الكريم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-dark: #1a365d;
+            --primary-blue: #2d3748;
+            --accent-gold: #d69e2e;
+            --accent-emerald: #38a169;
+            --accent-navy: #2c5282;
+            --accent-teal: #319795;
+            --accent-purple: #805ad5;
+            --accent-pink: #d53f8c;
+            --accent-orange: #dd6b20;
+            --accent-cyan: #0891b2;
+            --soft-gray: #f7fafc;
+            --warm-white: #fffffe;
+            --danger-red: #e53e3e;
+            --success-green: #38a169;
+        }
+
+        .dark {
+            --warm-white: #0f1419;
+            --soft-gray: #1a202c;
+            --primary-dark: #2b6cb0;
+            --primary-blue: #3182ce;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Kufi Arabic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 20%, #334155 40%, #475569 60%, #64748b 80%, #94a3b8 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* خلفية فنية متحركة */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(29, 78, 216, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.02) 50%, transparent 70%);
+            animation: backgroundFloat 20s ease-in-out infinite;
+            z-index: -2;
+        }
+
+        /* أشكال هندسية متحركة في الخلفية */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpolygon points='50,0 60,35 100,35 70,57 80,91 50,70 20,91 30,57 0,35 40,35'/%3E%3C/g%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='50' cy='50' r='20'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 300px 300px, 150px 150px;
+            background-position: 0 0, 50px 50px;
+            animation: geometricFloat 30s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes backgroundFloat {
+            0%, 100% { transform: translateX(0) translateY(0) scale(1); }
+            25% { transform: translateX(-10px) translateY(-20px) scale(1.05); }
+            50% { transform: translateX(10px) translateY(-10px) scale(0.95); }
+            75% { transform: translateX(-5px) translateY(15px) scale(1.02); }
+        }
+
+        @keyframes geometricFloat {
+            0% { transform: translateX(0) translateY(0) rotate(0deg); }
+            100% { transform: translateX(-50px) translateY(-50px) rotate(360deg); }
+        }
+
+        .dark body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 20%, #2d2d2d 40%, #404040 60%, #525252 80%, #666666 100%);
+        }
+
+        /* تأثيرات الضوء المتحركة */
+        .light-effect {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: lightMove 15s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .light-effect:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .light-effect:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .light-effect:nth-child(3) {
+            bottom: 20%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes lightMove {
+            0%, 100% { transform: translateX(0) translateY(0) scale(1); opacity: 0.3; }
+            25% { transform: translateX(30px) translateY(-20px) scale(1.2); opacity: 0.5; }
+            50% { transform: translateX(-20px) translateY(30px) scale(0.8); opacity: 0.2; }
+            75% { transform: translateX(10px) translateY(-10px) scale(1.1); opacity: 0.4; }
+        }
+
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .fab {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+
+        .fab:hover::before {
+            transform: translateX(100%);
+        }
+
+        .fab:hover {
+            transform: scale(1.15) translateY(-8px) rotate(5deg);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .fab-print {
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal), var(--accent-cyan));
+        }
+
+        .fab-refresh {
+            background: linear-gradient(135deg, var(--accent-gold), #ecc94b, var(--accent-orange));
+        }
+
+        .fab-refresh.loading {
+            animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .fab-dark {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-navy), var(--accent-purple));
+        }
+
+        .report-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            box-shadow: 
+                0 30px 100px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dark .report-container {
+            background: rgba(15, 20, 25, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .report-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 40px 120px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, 
+                #1e3a8a 0%, 
+                #3730a3 25%, 
+                #7c3aed 50%, 
+                #db2777 75%, 
+                #dc2626 100%);
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M50 20c-16.569 0-30 13.431-30 30s13.431 30 30 30 30-13.431 30-30-13.431-30-30-30zm0 10c11.046 0 20 8.954 20 20s-8.954 20-20 20-20-8.954-20-20 8.954-20 20-20z'/%3E%3C/g%3E%3C/svg%3E") repeat,
+                linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.05) 50%, transparent 70%);
+            animation: headerPattern 25s linear infinite;
+        }
+
+        @keyframes headerPattern {
+            0% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(-30px) translateY(-15px); }
+            50% { transform: translateX(20px) translateY(-25px); }
+            75% { transform: translateX(-15px) translateY(-20px); }
+            100% { transform: translateX(0) translateY(0); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .main-title {
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.4);
+            letter-spacing: 2px;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.2); }
+            to { text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 255, 255, 0.4); }
+        }
+
+        .subtitle {
+            font-size: clamp(18px, 3.5vw, 26px);
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 30px;
+            font-weight: 600;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .date-info {
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.9), 
+                rgba(255, 165, 0, 0.8), 
+                rgba(255, 140, 0, 0.7));
+            padding: 18px 35px;
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 12px 35px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        .date-info:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 15px 45px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .date-text {
+            color: #ffffff;
+            font-size: clamp(16px, 3vw, 20px);
+            font-weight: 800;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .students-grid {
+            padding: 50px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+        }
+
+        .student-section {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 0.8s ease forwards;
+            transition: all 0.4s ease;
+        }
+
+        .student-section:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .student-section:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .student-section:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .student-section:hover {
+            transform: translateY(-10px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .student-main-header {
+            text-align: center;
+            margin-bottom: 35px;
+            padding: 30px;
+            border-radius: 25px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .student-main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .student-main-header:hover::before {
+            transform: translateX(100%);
+        }
+
+        .student-main-header:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .student-section:nth-child(1) .student-main-header {
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal), var(--accent-cyan));
+        }
+
+        .student-section:nth-child(2) .student-main-header {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-navy), var(--primary-dark));
+        }
+
+        .student-section:nth-child(3) .student-main-header {
+            background: linear-gradient(135deg, var(--accent-pink), #e879f9, var(--accent-purple));
+        }
+
+        .student-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .student-avatar:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .student-name {
+            font-size: clamp(22px, 4.5vw, 32px);
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .student-title {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: clamp(15px, 2.5vw, 18px);
+            font-weight: 600;
+        }
+
+        .columns-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .column-header {
+            text-align: center;
+            padding: 18px;
+            border-radius: 20px;
+            color: white;
+            font-size: clamp(18px, 3.5vw, 22px);
+            font-weight: 800;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .column-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .column-header:hover::before {
+            transform: translateX(100%);
+        }
+
+        .column-header:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .memorization-header {
+            background: linear-gradient(135deg, var(--accent-gold), #ecc94b, var(--accent-orange));
+        }
+
+        .review-header {
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal), var(--accent-cyan));
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .mobile-section-header {
+            display: none;
+        }
+
+        .content-card {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.95) 0%, 
+                rgba(248, 250, 252, 0.9) 100%);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .dark .content-card {
+            background: linear-gradient(145deg, 
+                rgba(45, 55, 72, 0.95) 0%, 
+                rgba(26, 32, 44, 0.9) 100%);
+            color: white;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .content-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+
+        .content-card:hover::after {
+            transform: translateX(100%);
+        }
+
+        .content-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 
+                0 35px 90px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .memorization-card {
+            border-color: var(--accent-gold);
+        }
+
+        .memorization-card::before {
+            background: linear-gradient(90deg, var(--accent-gold), #ecc94b, var(--accent-orange));
+        }
+
+        .review-card {
+            border-color: var(--accent-emerald);
+        }
+
+        .review-card::before {
+            background: linear-gradient(90deg, var(--accent-emerald), var(--accent-teal), var(--accent-cyan));
+        }
+
+        .content-icon {
+            font-size: 35px;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .dark .content-icon {
+            color: #e2e8f0;
+        }
+
+        .content-card:hover .content-icon {
+            transform: scale(1.3) rotate(15deg);
+            filter: drop-shadow(3px 3px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .content-text {
+            font-size: clamp(17px, 3vw, 20px);
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dark .content-text {
+            color: #e2e8f0;
+        }
+
+        .surah-name {
+            color: var(--accent-emerald);
+            font-weight: 900;
+            font-size: clamp(20px, 3.5vw, 24px);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .memorization-card .surah-name {
+            color: var(--accent-gold);
+        }
+
+        .no-memorization {
+            color: #a0aec0;
+            font-style: italic;
+            font-size: clamp(16px, 2.5vw, 18px);
+        }
+
+        .notes-section {
+            padding: 30px;
+            border-radius: 25px;
+            position: relative;
+            margin-top: 25px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .notes-section:hover {
+            transform: translateX(8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .student-section:nth-child(1) .notes-section {
+            background: linear-gradient(135deg, 
+                rgba(56, 161, 105, 0.15), 
+                rgba(49, 151, 149, 0.12), 
+                rgba(8, 145, 178, 0.1));
+            border-right: 8px solid var(--accent-emerald);
+        }
+
+        .student-section:nth-child(2) .notes-section {
+            background: linear-gradient(135deg, 
+                rgba(128, 90, 213, 0.15), 
+                rgba(44, 82, 130, 0.12), 
+                rgba(26, 54, 93, 0.1));
+            border-right: 8px solid var(--accent-purple);
+        }
+
+        .student-section:nth-child(3) .notes-section {
+            background: linear-gradient(135deg, 
+                rgba(213, 63, 140, 0.15), 
+                rgba(232, 121, 249, 0.12), 
+                rgba(128, 90, 213, 0.1));
+            border-right: 8px solid var(--accent-pink);
+        }
+
+        .dark .notes-section {
+            background: rgba(45, 55, 72, 0.4);
+        }
+
+        .notes-title {
+            font-size: clamp(18px, 3vw, 22px);
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary-dark);
+        }
+
+        .dark .notes-title {
+            color: #e2e8f0;
+        }
+
+        .notes-text {
+            color: #4a5568;
+            line-height: 2;
+            font-size: clamp(16px, 2.5vw, 18px);
+            font-weight: 600;
+        }
+
+        .dark .notes-text {
+            color: #cbd5e0;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, 
+                #1e3a8a 0%, 
+                #3730a3 25%, 
+                #7c3aed 50%, 
+                #db2777 75%, 
+                #dc2626 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.05) 50%, transparent 70%);
+            animation: footerShine 20s linear infinite;
+        }
+
+        @keyframes footerShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .footer-text {
+            font-size: clamp(18px, 3vw, 22px);
+            margin-bottom: 12px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-date {
+            font-size: clamp(14px, 2.5vw, 16px);
+            opacity: 0.9;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+
+        .update-status {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+            z-index: 1500;
+            transform: translateX(100%);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .update-status.show {
+            transform: translateX(0);
+        }
+
+        .update-status.error {
+            background: linear-gradient(135deg, var(--danger-red), #f56565);
+        }
+
+        @media (max-width: 1024px) {
+            .students-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .students-grid {
+                padding: 30px 20px;
+            }
+            
+            .columns-container {
+                display: none;
+            }
+            
+            .content-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .memorization-section {
+                order: 1;
+            }
+            
+            .review-section {
+                order: 2;
+            }
+            
+            .mobile-section-header {
+                display: block;
+                text-align: center;
+                padding: 15px;
+                border-radius: 20px;
+                color: white;
+                font-size: clamp(18px, 4vw, 22px);
+                font-weight: 800;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                margin-bottom: 15px;
+                transition: all 0.3s ease;
+            }
+            
+            .mobile-section-header:hover {
+                transform: translateY(-3px);
+            }
+            
+            .mobile-memorization-header {
+                background: linear-gradient(135deg, var(--accent-gold), #ecc94b);
+            }
+            
+            .mobile-review-header {
+                background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal));
+            }
+            
+            .content-card {
+                padding: 25px;
+                min-height: 180px;
+                margin-bottom: 20px;
+            }
+
+            .fab-container {
+                bottom: 20px;
+                left: 20px;
+            }
+
+            .fab {
+                width: 55px;
+                height: 55px;
+                font-size: 20px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+            
+            .report-container {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                background: white !important;
+            }
+
+            .fab-container, .light-effect {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- تأثيرات الضوء المتحركة -->
+    <div class="light-effect"></div>
+    <div class="light-effect"></div>
+    <div class="light-effect"></div>
+
+    <!-- Update Status -->
+    <div class="update-status" id="updateStatus">
+        <i class="fas fa-check-circle"></i>
+        <span>تم التحديث بنجاح</span>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <button class="fab fab-print" title="طباعة التقرير" onclick="printReport()">
+            <i class="fas fa-print"></i>
+        </button>
+        <button class="fab fab-refresh" title="تحديث الصفحة" onclick="refreshPage()">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+        <button class="fab fab-dark" title="تبديل الوضع" onclick="toggleDarkMode()">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="report-container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-content">
+                <h1 class="main-title">
+                    <i class="fas fa-mosque"></i>
+                    قرآننا حياتنا
+                </h1>
+                <p class="subtitle">برنامج المتابعة اليومية في حفظ القرآن الكريم</p>
+                <div class="date-info">
+                    <span class="date-text">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="currentDate"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Students Grid -->
+        <div class="students-grid">
+            <!-- Student 1 -->
+            <div class="student-section">
+                <div class="student-main-header">
+                    <div class="student-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h2 class="student-name" id="student1Name">مصعب البركاتي</h2>
+                    <p class="student-title">طالب القرآن الكريم</p>
+                </div>
+
+                <div class="columns-container">
+                    <div class="column-header memorization-header">
+                        <i class="fas fa-star"></i>
+                        الحفظ الجديد
+                    </div>
+                    <div class="column-header review-header">
+                        <i class="fas fa-redo"></i>
+                        المراجعة
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="memorization-section">
+                        <div class="mobile-section-header mobile-memorization-header">
+                            <i class="fas fa-star"></i>
+                            الحفظ الجديد
+                        </div>
+                        <div class="content-card memorization-card">
+                            <div class="content-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="content-text" id="student1MemorizationDisplay">
+                                سورة <span class="surah-name" id="student1MemorizationSurah">القمر</span><br>
+                                من الآية <span id="student1MemorizationFrom">1</span> إلى الآية <span id="student1MemorizationTo">5</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-section">
+                        <div class="mobile-section-header mobile-review-header">
+                            <i class="fas fa-redo"></i>
+                            المراجعة
+                        </div>
+                        <div class="content-card review-card">
+                            <div class="content-icon">
+                                <i class="fas fa-bookmark"></i>
+                            </div>
+                            <div class="content-text" id="student1ReviewContent">
+                                سورة <span class="surah-name" id="student1ReviewSurah">الفجر</span><br>
+                                من الآية <span id="student1ReviewFrom">15</span> إلى الآية <span id="student1ReviewTo">30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notes-section">
+                    <h3 class="notes-title">
+                        <i class="fas fa-sticky-note"></i>
+                        ملاحظات المعلم
+                    </h3>
+                    <p class="notes-text" id="student1Notes">أداء ممتاز في الحفظ، تحسن ملحوظ في التجويد</p>
+                </div>
+            </div>
+
+            <!-- Student 2 -->
+            <div class="student-section">
+                <div class="student-main-header">
+                    <div class="student-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h2 class="student-name" id="student2Name">مصعب البركاتي</h2>
+                    <p class="student-title">طالب القرآن الكريم</p>
+                </div>
+
+                <div class="columns-container">
+                    <div class="column-header memorization-header">
+                        <i class="fas fa-star"></i>
+                        الحفظ الجديد
+                    </div>
+                    <div class="column-header review-header">
+                        <i class="fas fa-redo"></i>
+                        المراجعة
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="memorization-section">
+                        <div class="mobile-section-header mobile-memorization-header">
+                            <i class="fas fa-star"></i>
+                            الحفظ الجديد
+                        </div>
+                        <div class="content-card memorization-card">
+                            <div class="content-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="content-text" id="student2MemorizationDisplay">
+                                سورة <span class="surah-name" id="student2MemorizationSurah">يس</span><br>
+                                من الآية <span id="student2MemorizationFrom">28</span> إلى الآية <span id="student2MemorizationTo">33</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-section">
+                        <div class="mobile-section-header mobile-review-header">
+                            <i class="fas fa-redo"></i>
+                            المراجعة
+                        </div>
+                        <div class="content-card review-card">
+                            <div class="content-icon">
+                                <i class="fas fa-bookmark"></i>
+                            </div>
+                            <div class="content-text" id="student2ReviewContent">
+                                سورة <span class="surah-name" id="student2ReviewSurah">الممتحنة</span><br>
+                                من الآية <span id="student2ReviewFrom">10</span> إلى الآية <span id="student2ReviewTo">13</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notes-section">
+                    <h3 class="notes-title">
+                        <i class="fas fa-sticky-note"></i>
+                        ملاحظات المعلم
+                    </h3>
+                    <p class="notes-text" id="student2Notes">حفظ جيد ومراجعة منتظمة، تميز في سورة يس</p>
+                </div>
+            </div>
+
+            <!-- Student 3 -->
+            <div class="student-section">
+                <div class="student-main-header">
+                    <div class="student-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h2 class="student-name" id="student3Name">ياسين البركاتي</h2>
+                    <p class="student-title">طالب القرآن الكريم</p>
+                </div>
+
+                <div class="columns-container">
+                    <div class="column-header memorization-header">
+                        <i class="fas fa-star"></i>
+                        الحفظ الجديد
+                    </div>
+                    <div class="column-header review-header">
+                        <i class="fas fa-redo"></i>
+                        المراجعة
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="memorization-section">
+                        <div class="mobile-section-header mobile-memorization-header">
+                            <i class="fas fa-star"></i>
+                            الحفظ الجديد
+                        </div>
+                        <div class="content-card memorization-card">
+                            <div class="content-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="content-text" id="student3MemorizationDisplay">
+                                سورة <span class="surah-name" id="student3MemorizationSurah">الرحمن</span><br>
+                                من الآية <span id="student3MemorizationFrom">1</span> إلى الآية <span id="student3MemorizationTo">10</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-section">
+                        <div class="mobile-section-header mobile-review-header">
+                            <i class="fas fa-redo"></i>
+                            المراجعة
+                        </div>
+                        <div class="content-card review-card">
+                            <div class="content-icon">
+                                <i class="fas fa-bookmark"></i>
+                            </div>
+                            <div class="content-text" id="student3ReviewContent">
+                                سورة <span class="surah-name" id="student3ReviewSurah">الواقعة</span><br>
+                                من الآية <span id="student3ReviewFrom">1</span> إلى الآية <span id="student3ReviewTo">25</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notes-section">
+                    <h3 class="notes-title">
+                        <i class="fas fa-sticky-note"></i>
+                        ملاحظات المعلم
+                    </h3>
+                    <p class="notes-text" id="student3Notes">طالب مجتهد، تحسن كبير في النطق والتجويد</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p class="footer-text">
+                <i class="fas fa-mosque"></i>
+                وفقنا الله وإياكم لحفظ كتابه والعمل به - الأستاذ / إبراهيم
+            </p>
+            <p class="footer-date" id="footerDate">
+                تاريخ الإنشاء: <span id="creationDate"></span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ============== البيانات محدثة تلقائياً ==============
+        
+        let studentsData = {
+            student1: {
+                name: "ياسين البركاتي",
+                memorization: { surah: "القمر", from: "1", to: "5" },
+                review: { surah: "الفجر", from: "15", to: "30" },
+                notes: "أداء ممتاز في الحفظ، تحسن ملحوظ في التجويد"
+            },
+            student2: {
+                name: "مصعب البركاتي",
+                memorization: { surah: "يس", from: "28", to: "33" },
+                review: { surah: "الممتحنة", from: "10", to: "13" },
+                notes: "حفظ جيد ومراجعة منتظمة، تميز في سورة يس"
+            },
+            student3: {
+                name: "ياسين البركاتي",
+                memorization: { surah: "الرحمن", from: "1", to: "10" },
+                review: { surah: "الواقعة", from: "1", to: "25" },
+                notes: "طالب مجتهد، تحسن كبير في النطق والتجويد"
+            },
+            date: { day: "الثلاثاء", date: "2025/01/30" }
+        };
+
+        // Dark mode support
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        function initializeDates() {
+            document.getElementById('currentDate').textContent = `${studentsData.date.day} - ${studentsData.date.date}`;
+            const now = new Date();
+            const creationDate = now.toLocaleDateString('ar-SA') + ' - ' + now.toLocaleTimeString('ar-SA');
+            document.getElementById('creationDate').textContent = creationDate;
+        }
+
+        function updateDisplay() {
+            // Student 1
+            document.getElementById('student1Name').textContent = studentsData.student1.name;
+            document.getElementById('student1MemorizationSurah').textContent = studentsData.student1.memorization.surah;
+            document.getElementById('student1MemorizationFrom').textContent = studentsData.student1.memorization.from;
+            document.getElementById('student1MemorizationTo').textContent = studentsData.student1.memorization.to;
+            document.getElementById('student1ReviewSurah').textContent = studentsData.student1.review.surah;
+            document.getElementById('student1ReviewFrom').textContent = studentsData.student1.review.from;
+            document.getElementById('student1ReviewTo').textContent = studentsData.student1.review.to;
+            document.getElementById('student1Notes').textContent = studentsData.student1.notes;
+            
+            // Student 2
+            document.getElementById('student2Name').textContent = studentsData.student2.name;
+            document.getElementById('student2MemorizationSurah').textContent = studentsData.student2.memorization.surah;
+            document.getElementById('student2MemorizationFrom').textContent = studentsData.student2.memorization.from;
+            document.getElementById('student2MemorizationTo').textContent = studentsData.student2.memorization.to;
+            document.getElementById('student2ReviewSurah').textContent = studentsData.student2.review.surah;
+            document.getElementById('student2ReviewFrom').textContent = studentsData.student2.review.from;
+            document.getElementById('student2ReviewTo').textContent = studentsData.student2.review.to;
+            document.getElementById('student2Notes').textContent = studentsData.student2.notes;
+
+            // Student 3
+            document.getElementById('student3Name').textContent = studentsData.student3.name;
+            document.getElementById('student3MemorizationSurah').textContent = studentsData.student3.memorization.surah;
+            document.getElementById('student3MemorizationFrom').textContent = studentsData.student3.memorization.from;
+            document.getElementById('student3MemorizationTo').textContent = studentsData.student3.memorization.to;
+            document.getElementById('student3ReviewSurah').textContent = studentsData.student3.review.surah;
+            document.getElementById('student3ReviewFrom').textContent = studentsData.student3.review.from;
+            document.getElementById('student3ReviewTo').textContent = studentsData.student3.review.to;
+            document.getElementById('student3Notes').textContent = studentsData.student3.notes;
+            
+            document.getElementById('currentDate').textContent = `${studentsData.date.day} - ${studentsData.date.date}`;
+        }
+
+        function refreshPage() {
+            const refreshBtn = document.querySelector('.fab-refresh');
+            const refreshIcon = refreshBtn.querySelector('i');
+            
+            refreshBtn.classList.add('loading');
+            refreshIcon.className = 'fas fa-spinner fa-spin';
+            
+            showUpdateStatus('جاري تحديث الصفحة...', 'success');
+            
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        }
+
+        function showUpdateStatus(message, type = 'success') {
+            const statusElement = document.getElementById('updateStatus');
+            const icon = statusElement.querySelector('i');
+            const text = statusElement.querySelector('span');
+            
+            text.textContent = message;
+            
+            if (type === 'error') {
+                statusElement.classList.add('error');
+                icon.className = 'fas fa-exclamation-circle';
+            } else {
+                statusElement.classList.remove('error');
+                icon.className = 'fas fa-check-circle';
+            }
+            
+            statusElement.classList.add('show');
+            setTimeout(() => {
+                statusElement.classList.remove('show');
+            }, 4500);
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const darkIcon = document.querySelector('.fab-dark i');
+            if (document.documentElement.classList.contains('dark')) {
+                darkIcon.className = 'fas fa-sun';
+                showUpdateStatus('تم التبديل للوضع المظلم', 'success');
+            } else {
+                darkIcon.className = 'fas fa-moon';
+                showUpdateStatus('تم التبديل للوضع الفاتح', 'success');
+            }
+        }
+
+        function printReport() {
+            showUpdateStatus('جاري تحضير التقرير للطباعة...', 'success');
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        }
+
+        // تأثيرات بصرية متقدمة
+        document.addEventListener('mousemove', function(e) {
+            const cards = document.querySelectorAll('.content-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (y - centerY) / 10;
+                    const rotateY = (centerX - x) / 10;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+                } else {
+                    card.style.transform = '';
+                }
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', function() {
+            initializeDates();
+            updateDisplay();
+            showUpdateStatus('تم تحميل التقرير بنجاح', 'success');
+        });
+    </script>
+</body>
+</html>
