@@ -360,25 +360,21 @@
             text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
         }
 
-        /* شبكة الطلاب - طالب واحد في العرض الكامل واثنين تحته */
+        /* شبكة الطلاب - كل طالب تحت الآخر */
         .students-grid {
             padding: 60px 50px;
             display: grid;
             grid-template-columns: 1fr;
-            grid-template-rows: auto auto;
             gap: 50px;
+            align-items: start;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
-        /* الطالب الأول - يملأ العرض */
-        .featured-student {
-            width: 100%;
-        }
-
-        /* الطالبين الثاني والثالث - جنباً إلى جنب */
+        /* جميع الطلاب بنفس التصميم */
+        .featured-student, 
         .regular-students {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
+            display: contents;
         }
 
         .student-section {
@@ -877,22 +873,53 @@
             background: linear-gradient(135deg, var(--danger-red), #f56565);
         }
 
-        @media (max-width: 1024px) {
+        /* تحسينات للأجهزة اللوحية */
+        @media (max-width: 1200px) {
             .students-grid {
-                grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
                 gap: 35px;
+                padding: 50px 40px;
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
             body {
                 padding: 20px;
             }
+            
+            .students-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 30px;
+                padding: 40px 30px;
+            }
+
+            .header {
+                padding: 50px 40px;
+            }
+
+            .report-container {
+                border-radius: 25px;
+            }
+        }
+
+        /* تحسينات للهواتف */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
 
             .students-grid {
-                padding: 40px 25px;
-                gap: 30px;
+                padding: 30px 20px;
+                gap: 25px;
                 grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 40px 30px;
+            }
+
+            .report-container {
+                border-radius: 20px;
             }
             
             .columns-container {
@@ -902,7 +929,7 @@
             .content-grid {
                 display: flex;
                 flex-direction: column;
-                gap: 20px;
+                gap: 15px;
             }
             
             .mobile-section-header {
@@ -911,15 +938,15 @@
                 padding: 16px;
                 border-radius: 20px;
                 color: white;
-                font-size: clamp(18px, 4vw, 22px);
+                font-size: clamp(18px, 4.5vw, 22px);
                 font-weight: 800;
                 box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-                margin-bottom: 15px;
+                margin-bottom: 12px;
                 transition: all 0.4s ease;
             }
             
             .mobile-section-header:hover {
-                transform: translateY(-4px);
+                transform: translateY(-3px);
             }
             
             .mobile-memorization-header {
@@ -931,24 +958,110 @@
             }
             
             .content-card {
+                padding: 20px;
+                min-height: 160px;
+                margin-bottom: 15px;
+                border-radius: 20px;
+            }
+
+            .student-main-header {
                 padding: 25px;
-                min-height: 180px;
+                border-radius: 20px;
                 margin-bottom: 20px;
             }
 
+            .student-avatar {
+                width: 75px;
+                height: 75px;
+                font-size: 32px;
+                margin-bottom: 20px;
+            }
+
+            .notes-section {
+                padding: 20px;
+                border-radius: 20px;
+                margin-top: 15px;
+            }
+
             .fab-container {
-                bottom: 25px;
-                left: 25px;
+                bottom: 20px;
+                left: 20px;
+                gap: 12px;
             }
 
             .fab {
-                width: 60px;
-                height: 60px;
-                font-size: 22px;
+                width: 55px;
+                height: 55px;
+                font-size: 20px;
             }
 
             .student-section {
                 min-height: auto;
+            }
+
+            .content-icon {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+
+            .update-status {
+                top: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                font-size: 16px;
+                border-radius: 25px;
+            }
+        }
+
+        /* تحسينات للهواتف الصغيرة */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .students-grid {
+                padding: 20px 15px;
+                gap: 20px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .student-main-header {
+                padding: 20px;
+            }
+
+            .content-card {
+                padding: 18px;
+                min-height: 150px;
+            }
+
+            .notes-section {
+                padding: 18px;
+            }
+
+            .content-icon {
+                font-size: 24px;
+                margin-bottom: 12px;
+            }
+
+            .fab-container {
+                bottom: 15px;
+                left: 15px;
+            }
+
+            .fab {
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+            }
+
+            .update-status {
+                top: 15px;
+                right: 15px;
+                padding: 10px 16px;
+                font-size: 14px;
             }
         }
 
@@ -1049,8 +1162,8 @@
                                     <i class="fas fa-book-open"></i>
                                 </div>
                                 <div class="content-text">
-                                    سورة <span class="surah-name" id="student1MemorizationSurah">القمر</span><br>
-                                    من الآية <span id="student1MemorizationFrom">1</span> إلى الآية <span id="student1MemorizationTo">5</span>
+                                    سورة <span class="surah-name" id="student1MemorizationSurah">الجاثية</span><br>
+                                    من الآية <span id="student1MemorizationFrom">18</span> إلى الآية <span id="student1MemorizationTo">22</span>
                                 </div>
                             </div>
                         </div>
@@ -1064,8 +1177,7 @@
                                     <i class="fas fa-bookmark"></i>
                                 </div>
                                 <div class="content-text">
-                                    سورة <span class="surah-name" id="student1ReviewSurah">الفجر</span><br>
-                                    من الآية <span id="student1ReviewFrom">15</span> إلى الآية <span id="student1ReviewTo">30</span>
+                                    سورة <span class="surah-name" id="student1ReviewSurah">الصف والجمعة</span>
                                 </div>
                             </div>
                         </div>
@@ -1090,7 +1202,7 @@
                             <i class="fas fa-user-graduate"></i>
                         </div>
                         <h2 class="student-name" id="student2Name">مصعب محمد البركاتي</h2>
-                        <p class="student-title">طالب القرآن الكريم</p>
+                        <p class="student-title">طالب القرآن الكريم المبدع</p>
                     </div>
 
                     <div class="columns-container">
@@ -1115,8 +1227,8 @@
                                     <i class="fas fa-book-open"></i>
                                 </div>
                                 <div class="content-text">
-                                    سورة <span class="surah-name" id="student2MemorizationSurah">يس</span><br>
-                                    من الآية <span id="student2MemorizationFrom">28</span> إلى الآية <span id="student2MemorizationTo">33</span>
+                                    سورة <span class="surah-name" id="student2MemorizationSurah">الفتح</span><br>
+                                    من الآية <span id="student2MemorizationFrom">16</span> إلى الآية <span id="student2MemorizationTo">23</span>
                                 </div>
                             </div>
                         </div>
@@ -1130,8 +1242,7 @@
                                     <i class="fas fa-bookmark"></i>
                                 </div>
                                 <div class="content-text">
-                                    سورة <span class="surah-name" id="student2ReviewSurah">الممتحنة</span><br>
-                                    من الآية <span id="student2ReviewFrom">10</span> إلى الآية <span id="student2ReviewTo">13</span>
+                                    سورة <span class="surah-name" id="student2ReviewSurah">الصف والجمعة</span>
                                 </div>
                             </div>
                         </div>
@@ -1142,7 +1253,7 @@
                             <i class="fas fa-sticky-note"></i>
                             ملاحظات المعلم
                         </h3>
-                        <p class="notes-text" id="student2Notes">حفظ جيد ومراجعة منتظمة، تميز في سورة يس</p>
+                        <p class="notes-text" id="student2Notes">حفظ جيد ومراجعة منتظمة، تميز في سورة الفتح</p>
                     </div>
                 </div>
 
@@ -1152,8 +1263,8 @@
                         <div class="student-avatar">
                             <i class="fas fa-user-graduate"></i>
                         </div>
-                        <h2 class="student-name" id="student3Name">ياسين محمد  البركاتي</h2>
-                        <p class="student-title">طالب القرآن الكريم</p>
+                        <h2 class="student-name" id="student3Name">ياسين محمد البركاتي</h2>
+                        <p class="student-title"> طالب القرآن الكريم المتألق</p>
                     </div>
 
                     <div class="columns-container">
@@ -1178,8 +1289,8 @@
                                     <i class="fas fa-book-open"></i>
                                 </div>
                                 <div class="content-text">
-                                    سورة <span class="surah-name" id="student3MemorizationSurah">الرحمن</span><br>
-                                    من الآية <span id="student3MemorizationFrom">1</span> إلى الآية <span id="student3MemorizationTo">10</span>
+                                    سورة <span class="surah-name" id="student3MemorizationSurah">نوح</span><br>
+                                    من الآية <span id="student3MemorizationFrom">15</span> إلى الآية <span id="student3MemorizationTo">18</span>
                                 </div>
                             </div>
                         </div>
@@ -1193,8 +1304,7 @@
                                     <i class="fas fa-bookmark"></i>
                                 </div>
                                 <div class="content-text">
-                                    سورة <span class="surah-name" id="student3ReviewSurah">الواقعة</span><br>
-                                    من الآية <span id="student3ReviewFrom">1</span> إلى الآية <span id="student3ReviewTo">25</span>
+                                    سورة <span class="surah-name" id="student3ReviewSurah">عبس</span>
                                 </div>
                             </div>
                         </div>
@@ -1230,19 +1340,19 @@
             student1: {
                 name: "أحمد محمد البركاتي",
                 memorization: { surah: "الجاثية", from: "18", to: "22" },
-                review: { surah: "الصف", surah: "الجمعة" },
+                review: { surah: "الصف والجمعة", from: "", to: "" },
                 notes: "أداء ممتاز في الحفظ، تحسن ملحوظ في التجويد وإتقان القراءة"
             },
             student2: {
                 name: "مصعب محمد البركاتي",
                 memorization: { surah: "الفتح", from: "16", to: "23" },
-                  review: { surah: "الصف", surah: "الجمعة" },
-                notes: "حفظ جيد ومراجعة منتظمة، تميز في سورة يس"
+                review: { surah: "الصف والجمعة", from: "", to: "" },
+                notes: "حفظ جيد ومراجعة منتظمة، تميز في سورة الفتح"
             },
             student3: {
-                name: "ياسين محمد  البركاتي",
+                name: "ياسين محمد البركاتي",
                 memorization: { surah: "نوح", from: "15", to: "18" },
-                review: { surah: "عبس", },
+                review: { surah: "عبس", from: "", to: "" },
                 notes: "طالب مجتهد، تحسن كبير في النطق والتجويد"
             },
             date: { day: "الخميس", date: "2025/10/02" }
@@ -1274,8 +1384,14 @@
             document.getElementById('student1MemorizationFrom').textContent = studentsData.student1.memorization.from;
             document.getElementById('student1MemorizationTo').textContent = studentsData.student1.memorization.to;
             document.getElementById('student1ReviewSurah').textContent = studentsData.student1.review.surah;
-            document.getElementById('student1ReviewFrom').textContent = studentsData.student1.review.from;
-            document.getElementById('student1ReviewTo').textContent = studentsData.student1.review.to;
+            // إخفاء "من الآية" و "إلى الآية" إذا لم تكن موجودة
+            if (studentsData.student1.review.from && studentsData.student1.review.to) {
+                document.getElementById('student1ReviewFrom').textContent = studentsData.student1.review.from;
+                document.getElementById('student1ReviewTo').textContent = studentsData.student1.review.to;
+                document.querySelector('#student1ReviewSurah').nextElementSibling.style.display = 'inline';
+            } else {
+                document.querySelector('#student1ReviewSurah').nextElementSibling.style.display = 'none';
+            }
             document.getElementById('student1Notes').textContent = studentsData.student1.notes;
             
             // Student 2
@@ -1284,8 +1400,13 @@
             document.getElementById('student2MemorizationFrom').textContent = studentsData.student2.memorization.from;
             document.getElementById('student2MemorizationTo').textContent = studentsData.student2.memorization.to;
             document.getElementById('student2ReviewSurah').textContent = studentsData.student2.review.surah;
-            document.getElementById('student2ReviewFrom').textContent = studentsData.student2.review.from;
-            document.getElementById('student2ReviewTo').textContent = studentsData.student2.review.to;
+            if (studentsData.student2.review.from && studentsData.student2.review.to) {
+                document.getElementById('student2ReviewFrom').textContent = studentsData.student2.review.from;
+                document.getElementById('student2ReviewTo').textContent = studentsData.student2.review.to;
+                document.querySelector('#student2ReviewSurah').nextElementSibling.style.display = 'inline';
+            } else {
+                document.querySelector('#student2ReviewSurah').nextElementSibling.style.display = 'none';
+            }
             document.getElementById('student2Notes').textContent = studentsData.student2.notes;
 
             // Student 3
@@ -1294,8 +1415,13 @@
             document.getElementById('student3MemorizationFrom').textContent = studentsData.student3.memorization.from;
             document.getElementById('student3MemorizationTo').textContent = studentsData.student3.memorization.to;
             document.getElementById('student3ReviewSurah').textContent = studentsData.student3.review.surah;
-            document.getElementById('student3ReviewFrom').textContent = studentsData.student3.review.from;
-            document.getElementById('student3ReviewTo').textContent = studentsData.student3.review.to;
+            if (studentsData.student3.review.from && studentsData.student3.review.to) {
+                document.getElementById('student3ReviewFrom').textContent = studentsData.student3.review.from;
+                document.getElementById('student3ReviewTo').textContent = studentsData.student3.review.to;
+                document.querySelector('#student3ReviewSurah').nextElementSibling.style.display = 'inline';
+            } else {
+                document.querySelector('#student3ReviewSurah').nextElementSibling.style.display = 'none';
+            }
             document.getElementById('student3Notes').textContent = studentsData.student3.notes;
             
             document.getElementById('currentDate').textContent = `${studentsData.date.day} - ${studentsData.date.date}`;
@@ -1392,4 +1518,3 @@
     </script>
 </body>
 </html>
-
